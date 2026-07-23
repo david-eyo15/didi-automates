@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Free Automation Audit — Didi Automates</title>
+<style>
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#0d0d0d; --bg-soft:#141414; --surface:#1a1a1a; --surface-hi:#232323;
+  --border:#333333; --text:#ffffff; --text-muted:#9da3a8;
+  --accent:#e5e5e5; --accent-soft:rgba(157,163,168,0.16); --silver:#9da3a8;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; min-height:100vh;
+  background:radial-gradient(ellipse 900px 500px at 50% -10%, #1a1a1a 0%, var(--bg) 55%);
+  color:var(--text); font-family:'Satoshi','Inter',system-ui,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+.display{font-family:'Satoshi',sans-serif; font-weight:700;}
+.mono{font-family:'Satoshi',sans-serif; font-weight:500; letter-spacing:0.04em;}
+
+.nav{display:flex;align-items:center;gap:9px;padding:20px 22px;}
+.nav__logo{font-weight:600;font-size:15px;display:flex;align-items:center;gap:9px;}
+.nav__logo span{color:var(--accent);}
+.nav__logo img{width:26px;height:26px;}
+
+.container{max-width:480px;margin:0 auto;padding:10px 22px 60px;}
+
+.eyebrow{font-family:'Satoshi',sans-serif;font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--silver);margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--silver);box-shadow:0 0 0 4px var(--accent-soft);}
+
+.intro h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0 0 10px;}
+.intro p{color:var(--text-muted);font-size:14.5px;margin:0 0 26px;max-width:420px;}
+
+.progress{display:flex;gap:6px;margin-bottom:30px;}
+.progress__dot{height:3px;flex:1;border-radius:3px;background:var(--border);transition:background .3s;}
+.progress__dot.done{background:var(--accent);}
+.progress__dot.active{background:var(--silver);}
+
+.step{display:none;}
+.step.active{display:block;animation:fade .35s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+.step h2{font-size:19px;font-weight:600;margin:0 0 6px;letter-spacing:-.01em;}
+.step .hint{color:var(--text-muted);font-size:13px;margin:0 0 20px;}
+
+input[type="text"], input[type="tel"]{
+  width:100%; background:var(--surface); border:1px solid var(--border); color:var(--text);
+  font-family:'Satoshi',sans-serif; font-size:15px; padding:14px 16px; border-radius:12px; outline:none;
+}
+input[type="text"]:focus, input[type="tel"]:focus{border-color:var(--silver);}
+input::placeholder{color:var(--text-muted);}
+
+.choice-grid{display:flex;flex-direction:column;gap:10px;}
+.choice{
+  display:flex; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--border);
+  border-radius:12px; padding:14px 16px; cursor:pointer; font-size:14.5px; transition:border-color .15s, background .15s;
+}
+.choice:hover{border-color:rgba(157,163,168,0.5);}
+.choice input{accent-color:var(--silver); width:16px; height:16px; flex-shrink:0;}
+.choice.selected{border-color:var(--silver); background:var(--surface-hi);}
+
+.nav-btns{display:flex;gap:10px;margin-top:26px;}
+.btn-primary{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; background:var(--accent);
+  color:#0d0d0d; font-weight:600; font-size:14.5px; padding:14px 20px; border-radius:12px; border:none; cursor:pointer;
+  flex:1; font-family:'Satoshi',sans-serif;
+}
+.btn-primary:disabled{opacity:.35; cursor:not-allowed;}
+.btn-back{
+  background:transparent; color:var(--text-muted); font-size:14px; padding:14px 18px; border-radius:12px;
+  border:1px solid var(--border); cursor:pointer; font-family:'Satoshi',sans-serif;
+}
+
+.thanks{display:none;text-align:center;padding:60px 0;}
+.thanks.active{display:block;animation:fade .4s ease;}
+.thanks__icon{width:56px;height:56px;border-radius:50%;background:var(--accent-soft);display:flex;align-items:center;
+  justify-content:center;margin:0 auto 20px;color:var(--accent);}
+.thanks h2{font-size:22px;margin:0 0 10px;}
+.thanks p{color:var(--text-muted);font-size:14.5px;max-width:340px;margin:0 auto 24px;}
+
+footer{text-align:center;padding:20px 0 40px;}
+footer p{font-size:11px;color:var(--text-muted);font-family:'Satoshi',sans-serif;letter-spacing:.02em;}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav__logo"><img src="assets/logo.png" alt="Didi Automates logo" />Didi<span>Automates</span></div>
+</div>
+
+<div class="container">
+  <div class="intro">
+    <div class="eyebrow">Free Automation Audit</div>
+    <h1 class="display">Tell me about your business</h1>
+    <p>Takes about a minute. No spam, no strings — just so I understand your business before we talk. Prefer to just message me instead? <a href="https://wa.me/2347056885939?text=Hi%20Didi%2C%20I%27d%20rather%20just%20chat%20about%20automating%20my%20business" style="color:var(--accent);">Chat on WhatsApp</a>.</p>
+  </div>
+
+  <div class="progress-label mono" id="progress-label" style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Step 1 of 7</div>
+  <div class="progress" id="progress"></div>
+
+  <!-- Form posts to Formspree (https://formspree.io/f/mkodowew). JS below intercepts the real
+       submit and shows one "step" at a time for UX, then AJAX-submits everything on the last step. -->
+  <form id="audit-form" name="automation-audit" action="https://formspree.io/f/mkodowew" method="POST">
+    <input type="hidden" name="_subject" value="New Automation Audit request" />
+    <input type="hidden" name="utm_source" id="utm_source" value="" />
+    <input type="hidden" name="utm_medium" id="utm_medium" value="" />
+    <input type="hidden" name="utm_campaign" id="utm_campaign" value="" />
+    <input type="hidden" name="utm_content" id="utm_content" value="" />
+    <p class="hidden" style="display:none;"><label>Don't fill this out: <input name="_gotcha" /></label></p>
+
+    <div class="step active" data-step="0">
+      <h2>What's your business called?</h2>
+      <p class="hint">So I know who I'm talking to before the call.</p>
+      <input type="text" name="business_name" id="business_name" placeholder="e.g. Lagos Grill House" required />
+      <div class="nav-btns"><button type="button" class="btn-primary" onclick="next(0)" disabled id="next0">Continue</button></div>
+    </div>
+
+    <div class="step" data-step="1">
+      <h2>What kind of business is it?</h2>
+      <p class="hint">Pick the closest match.</p>
+      <div class="choice-grid" id="industry-choices">
+        <label class="choice"><input type="radio" name="industry" value="Restaurant / food business" required> Restaurant / food business</label>
+        <label class="choice"><input type="radio" name="industry" value="Retail / supermarket"> Retail / supermarket</label>
+        <label class="choice"><input type="radio" name="industry" value="Real estate / hospitality"> Real estate / hospitality</label>
+        <label class="choice"><input type="radio" name="industry" value="Fashion / DTC brand"> Fashion / DTC brand</label>
+        <label class="choice"><input type="radio" name="industry" value="Other"> Other</label>
+      </div>
+      <div class="nav-btns">
+        <button type="button" class="btn-back" onclick="back(1)">Back</button>
+        <button type="button" class="btn-primary" onclick="next(1)" disabled id="next1">Continue</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="2">
+      <h2>What's eating the most time right now?</h2>
+      <p class="hint">Select all that apply.</p>
+      <div class="choice-grid" id="bottleneck-choices">
+        <label class="choice"><input type="checkbox" name="bottleneck" value="Missed messages / slow replies"> Missed messages / slow replies</label>
+        <label class="choice"><input type="checkbox" name="bottleneck" value="Manual bookings or scheduling"> Manual bookings or scheduling</label>
+        <label class="choice"><input type="checkbox" name="bottleneck" value="Inventory / stock tracking"> Inventory / stock tracking</label>
+        <label class="choice"><input type="checkbox" name="bottleneck" value="Lead follow-up"> Lead follow-up</label>
+        <label class="choice"><input type="checkbox" name="bottleneck" value="Something else"> Something else</label>
+      </div>
+      <div class="nav-btns">
+        <button type="button" class="btn-back" onclick="back(2)">Back</button>
+        <button type="button" class="btn-primary" onclick="next(2)" disabled id="next2">Continue</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="3">
+      <h2>How are you handling that today?</h2>
+      <p class="hint">No judgment — most businesses start here.</p>
+      <div class="choice-grid" id="tool-choices">
+        <label class="choice"><input type="radio" name="current_tool" value="Manually on WhatsApp" required> Manually on WhatsApp</label>
+        <label class="choice"><input type="radio" name="current_tool" value="Spreadsheet / notebook"> Spreadsheet / notebook</label>
+        <label class="choice"><input type="radio" name="current_tool" value="Nothing set up yet"> Nothing set up yet</label>
+        <label class="choice"><input type="radio" name="current_tool" value="Some other tool"> Some other tool</label>
+      </div>
+      <div class="nav-btns">
+        <button type="button" class="btn-back" onclick="back(3)">Back</button>
+        <button type="button" class="btn-primary" onclick="next(3)" disabled id="next3">Continue</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="4">
+      <h2>Roughly how many enquiries or orders a week?</h2>
+      <p class="hint">Rough estimate is fine.</p>
+      <div class="choice-grid" id="volume-choices">
+        <label class="choice"><input type="radio" name="weekly_volume" value="Under 20" required> Under 20</label>
+        <label class="choice"><input type="radio" name="weekly_volume" value="20–50"> 20–50</label>
+        <label class="choice"><input type="radio" name="weekly_volume" value="50–100"> 50–100</label>
+        <label class="choice"><input type="radio" name="weekly_volume" value="100+"> 100+</label>
+      </div>
+      <div class="nav-btns">
+        <button type="button" class="btn-back" onclick="back(4)">Back</button>
+        <button type="button" class="btn-primary" onclick="next(4)" disabled id="next4">Continue</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="5">
+      <h2>How soon do you want this sorted?</h2>
+      <div class="choice-grid" id="timeline-choices">
+        <label class="choice"><input type="radio" name="timeline" value="ASAP — losing business now" required> ASAP — losing business now</label>
+        <label class="choice"><input type="radio" name="timeline" value="Within a month"> Within a month</label>
+        <label class="choice"><input type="radio" name="timeline" value="Just exploring for now"> Just exploring for now</label>
+      </div>
+      <div class="nav-btns">
+        <button type="button" class="btn-back" onclick="back(5)">Back</button>
+        <button type="button" class="btn-primary" onclick="next(5)" disabled id="next5">Continue</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="6">
+      <h2>Last thing — how do I reach you?</h2>
+      <p class="hint">I'll follow up on WhatsApp directly.</p>
+      <input type="tel" name="whatsapp_number" id="whatsapp_number" placeholder="WhatsApp number" required style="margin-bottom:10px;" />
+      <div class="choice-grid" id="time-choices">
+        <label class="choice"><input type="radio" name="best_time" value="Morning" required> Best time: Morning</label>
+        <label class="choice"><input type="radio" name="best_time" value="Afternoon"> Best time: Afternoon</label>
+        <label class="choice"><input type="radio" name="best_time" value="Evening"> Best time: Evening</label>
+      </div>
+      <div class="nav-btns">
+        <button type="button" class="btn-back" onclick="back(6)">Back</button>
+        <button type="submit" class="btn-primary" disabled id="next6">Send my audit request</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="thanks" id="thanks">
+    <div class="thanks__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+    <h2 class="display">Got it — thank you.</h2>
+    <p>Here's exactly what happens next:</p>
+    <p style="text-align:left;font-size:13.5px;color:var(--text-muted);max-width:340px;margin:0 auto 24px;">
+      1. I personally go through your answers today.<br/>
+      2. Pick a time below that works for you — no back-and-forth needed.<br/>
+      3. We hop on a 20-minute call and I show you exactly what to automate first.
+    </p>
+    <a class="btn-primary" href="https://wa.me/2347056885939?text=Hi%20Didi%2C%20I%20just%20finished%20the%20automation%20audit%20%E2%80%94%20let%27s%20find%20a%20time%20to%20talk" target="_blank" rel="noopener" style="max-width:280px;margin:0 auto;text-decoration:none;">Pick a time for your call</a>
+  </div>
+</div>
+
+<footer><p>DIDI AUTOMATES — AUTOMATE SMARTER, SCALE FASTER.</p></footer>
+
+<script>
+const totalSteps = 7;
+
+// capture UTM params from the ad URL (e.g. ?utm_source=instagram&utm_campaign=audit_launch)
+(function(){
+  const params = new URLSearchParams(window.location.search);
+  ['utm_source','utm_medium','utm_campaign','utm_content'].forEach(key=>{
+    const el = document.getElementById(key);
+    if(el && params.get(key)) el.value = params.get(key);
+  });
+})();
+
+const progressEl = document.getElementById('progress');
+for(let i=0;i<totalSteps;i++){
+  const d = document.createElement('div');
+  d.className = 'progress__dot' + (i===0 ? ' active' : '');
+  progressEl.appendChild(d);
+}
+function updateProgress(step){
+  document.querySelectorAll('.progress__dot').forEach((d,i)=>{
+    d.classList.remove('active','done');
+    if(i<step) d.classList.add('done');
+    else if(i===step) d.classList.add('active');
+  });
+}
+
+function goToStep(n){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.querySelector(`.step[data-step="${n}"]`).classList.add('active');
+  updateProgress(n);
+  document.getElementById('progress-label').textContent = `Step ${n+1} of ${totalSteps}`;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function next(current){ goToStep(current+1); }
+function back(current){ goToStep(current-1); }
+
+// enable/disable continue buttons based on input
+document.getElementById('business_name').addEventListener('input', e=>{
+  document.getElementById('next0').disabled = e.target.value.trim().length === 0;
+});
+document.getElementById('whatsapp_number').addEventListener('input', checkStep6);
+function checkStep6(){
+  const num = document.getElementById('whatsapp_number').value.trim().length > 0;
+  const time = document.querySelector('input[name="best_time"]:checked');
+  document.getElementById('next6').disabled = !(num && time);
+}
+document.querySelectorAll('input[name="best_time"]').forEach(r=>r.addEventListener('change', checkStep6));
+
+function wireSingleChoice(name, btnId){
+  document.querySelectorAll(`input[name="${name}"]`).forEach(input=>{
+    input.addEventListener('change', ()=>{
+      document.querySelectorAll(`input[name="${name}"]`).forEach(i=>i.closest('.choice').classList.remove('selected'));
+      input.closest('.choice').classList.add('selected');
+      document.getElementById(btnId).disabled = false;
+    });
+  });
+}
+wireSingleChoice('industry','next1');
+wireSingleChoice('current_tool','next3');
+wireSingleChoice('weekly_volume','next4');
+wireSingleChoice('timeline','next5');
+
+document.querySelectorAll('input[name="bottleneck"]').forEach(input=>{
+  input.addEventListener('change', ()=>{
+    input.closest('.choice').classList.toggle('selected', input.checked);
+    const anyChecked = Array.from(document.querySelectorAll('input[name="bottleneck"]')).some(i=>i.checked);
+    document.getElementById('next2').disabled = !anyChecked;
+  });
+});
+
+// AJAX submit to Netlify so we can show an inline thank-you instead of a page redirect
+const form = document.getElementById('audit-form');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  const data = new FormData(form);
+  fetch('https://formspree.io/f/mkodowew', {
+    method:'POST',
+    body: new URLSearchParams(data).toString(),
+    headers: {'Content-Type':'application/x-www-form-urlencoded', 'Accept':'application/json'}
+  })
+    .then(response=>{
+      if(!response.ok) throw new Error('Formspree submission failed');
+      form.style.display = 'none';
+      document.getElementById('progress').style.display = 'none';
+      document.querySelector('.intro').style.display = 'none';
+      document.getElementById('thanks').classList.add('active');
+    })
+    .catch(()=>{ alert("Something went wrong sending this — please try again or message me directly on WhatsApp."); });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Didi Automates — Automate Smarter, Scale Faster</title>
+<style>
+@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#0d0d0d; --bg-soft:#141414; --surface:#1a1a1a; --surface-hi:#232323;
+  --border:#333333; --text:#ffffff; --text-muted:#9da3a8;
+  --amber:#e5e5e5; --amber-soft:rgba(157,163,168,0.16); --cyan:#9da3a8;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:radial-gradient(ellipse 900px 500px at 50% -10%, #1a1a1a 0%, var(--bg) 55%);
+  color:var(--text); font-family:'Satoshi','Inter',system-ui,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased;
+}
+.display{font-family:'Satoshi',sans-serif; font-weight:700;}
+.mono{font-family:'Satoshi',sans-serif; font-weight:500; letter-spacing:0.04em;}
+.eyebrow{
+  font-family:'Satoshi',sans-serif; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--amber); margin-bottom:14px; display:flex; align-items:center; gap:8px;
+}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px var(--amber-soft);}
+.container{max-width:640px;margin:0 auto;padding:0 22px;}
+.icon{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+
+.nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;
+  padding:16px 22px;background:rgba(11,14,20,0.78);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);}
+.nav__logo{font-weight:600;font-size:15px;letter-spacing:-0.01em;display:flex;align-items:center;gap:9px;}
+.nav__logo span{color:var(--amber);}
+.nav__cta{font-family:'Satoshi',sans-serif;font-weight:600;font-size:11px;letter-spacing:.04em;color:var(--bg);
+  background:var(--amber);padding:8px 14px;border-radius:999px;border:none;cursor:pointer;}
+
+.pulse-trace{display:flex;align-items:center;gap:0;}
+.pulse-node{width:9px;height:9px;border-radius:50%;background:var(--text-muted);flex-shrink:0;}
+.pulse-node--in{background:var(--cyan);box-shadow:0 0 10px rgba(73,211,217,0.6);}
+.pulse-node--core{width:13px;height:13px;background:var(--amber);box-shadow:0 0 14px rgba(245,166,35,0.7);}
+.pulse-node--out{background:var(--text);}
+.pulse-line{position:relative;flex:1;min-width:34px;height:1px;background:var(--border);margin:0 6px;overflow:visible;}
+.pulse-dot{position:absolute;top:-2px;left:-3px;width:5px;height:5px;border-radius:50%;background:var(--amber);
+  box-shadow:0 0 8px rgba(245,166,35,0.9);animation:travel 2.6s ease-in-out infinite;}
+.pulse-dot--delay{animation-delay:1.3s;background:var(--cyan);box-shadow:0 0 8px rgba(73,211,217,0.9);}
+@keyframes travel{0%{left:-3px;opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{left:calc(100% - 3px);opacity:0;}}
+.pulse-trace--compact .pulse-line{min-width:20px;}
+
+.hero{padding:56px 0 40px;}
+.hero__pulse{margin-bottom:28px;}
+.hero h1{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.15;margin:0 0 16px;}
+.hero p.sub{color:var(--text-muted);font-size:15.5px;max-width:480px;margin:0 0 28px;}
+.hero__ctas{display:flex;flex-direction:column;gap:10px;}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--amber);
+  color:#0d0d0d;font-weight:600;font-size:14.5px;padding:14px 20px;border-radius:12px;border:none;cursor:pointer;
+  box-shadow:0 8px 24px rgba(245,166,35,0.18);text-decoration:none;}
+.btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;
+  color:var(--text-muted);font-size:13.5px;padding:12px 20px;border-radius:12px;border:1px solid var(--border);cursor:pointer;}
+
+section{padding:48px 0;border-top:1px solid var(--border);}
+.section-head{margin-bottom:28px;}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.section-head h2{font-size:24px;font-weight:600;letter-spacing:-.01em;margin:0 0 10px;}
+.section-head p{color:var(--text-muted);font-size:14.5px;margin:0;max-width:460px;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;transition:border-color .2s;}
+.card:hover{border-color:rgba(245,166,35,0.35);}
+.card__icon{width:34px;height:34px;border-radius:10px;background:var(--amber-soft);display:flex;align-items:center;
+  justify-content:center;color:var(--amber);margin-bottom:12px;}
+.card h3{font-size:14.5px;font-weight:600;margin:0 0 6px;}
+.card p{font-size:13px;color:var(--text-muted);margin:0;line-height:1.45;}
+
+.ind-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;margin-bottom:14px;}
+.ind-card__head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.ind-card__icon{width:38px;height:38px;border-radius:11px;background:var(--surface-hi);display:flex;align-items:center;
+  justify-content:center;color:var(--cyan);flex-shrink:0;}
+.ind-card__head h3{font-size:15.5px;font-weight:600;margin:0;}
+.ind-list{display:flex;flex-wrap:wrap;gap:8px;}
+.ind-pill{font-size:12px;color:var(--text-muted);background:var(--bg-soft);border:1px solid var(--border);
+  border-radius:999px;padding:5px 11px;display:flex;align-items:center;gap:5px;}
+.ind-pill svg{color:var(--amber);flex-shrink:0;width:11px;height:11px;}
+
+.idea-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;margin-bottom:18px;}
+.idea-card__head{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.idea-card__emoji{font-size:20px;}
+.idea-card__head h3{font-size:15px;font-weight:600;margin:0;}
+.idea-card__copy{font-size:13px;color:var(--text-muted);margin:6px 0 18px;}
+.phone-frame{width:200px;margin:0 auto;background:#05070b;border-radius:26px;border:6px solid #1a1f2b;
+  padding:8px 8px 14px;box-shadow:0 20px 40px rgba(0,0,0,0.35);}
+.phone-notch{width:44px;height:5px;background:#1a1f2b;border-radius:4px;margin:0 auto 8px;}
+.phone-screen{background:var(--bg-soft);border-radius:16px;padding:12px;min-height:200px;}
+.mock-chat{display:flex;flex-direction:column;gap:6px;}
+.bubble{font-size:10.5px;padding:7px 10px;border-radius:12px;max-width:85%;line-height:1.35;}
+.bubble--user{align-self:flex-end;background:var(--amber);color:#0d0d0d;border-bottom-right-radius:3px;}
+.bubble--bot{align-self:flex-start;background:var(--surface-hi);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:3px;}
+.mock-card{margin-top:8px;background:var(--surface-hi);border:1px solid var(--border);border-radius:10px;padding:10px;}
+.mock-card__row{display:flex;justify-content:space-between;font-size:10.5px;padding:3px 0;color:var(--text);}
+.mock-card__price{color:var(--amber);font-family:'Satoshi',sans-serif;}
+.mock-card__label{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--text-muted);margin-top:6px;text-transform:uppercase;letter-spacing:.04em;}
+.mock-card__label svg{width:11px;height:11px;}
+.mock-btn{width:100%;margin-top:8px;background:var(--amber);color:#0d0d0d;border:none;border-radius:8px;padding:7px;
+  font-size:10.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;}
+.mock-inv__title{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:8px;}
+.mock-inv__row{margin-bottom:9px;}
+.mock-inv__top{display:flex;justify-content:space-between;font-size:10.5px;margin-bottom:4px;}
+.mock-tag{font-size:8.5px;padding:2px 7px;border-radius:999px;background:var(--surface-hi);color:var(--text-muted);border:1px solid var(--border);}
+.mock-tag--warn{color:var(--amber);border-color:rgba(245,166,35,0.4);}
+.mock-tag--good{color:var(--cyan);border-color:rgba(73,211,217,0.4);display:inline-block;margin-top:6px;}
+.mock-bar{height:4px;background:var(--bg);border-radius:4px;overflow:hidden;}
+.mock-bar__fill{height:100%;background:var(--cyan);border-radius:4px;}
+.idea-note{font-family:'Satoshi',sans-serif;font-size:11px;color:var(--text-muted);text-align:center;margin-top:4px;}
+
+.process-list{display:flex;flex-direction:column;}
+.process-step{display:flex;gap:14px;padding:14px 0;}
+.process-step__marker{display:flex;flex-direction:column;align-items:center;}
+.process-step__icon{width:30px;height:30px;border-radius:9px;background:var(--surface-hi);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;color:var(--amber);flex-shrink:0;}
+.process-step__stem{width:1px;flex:1;background:var(--border);margin:4px 0;}
+.process-step__title{font-size:14.5px;font-weight:500;padding-top:5px;}
+
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.why-item{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--text);background:var(--surface);
+  border:1px solid var(--border);border-radius:12px;padding:13px;}
+.why-item svg{color:var(--amber);flex-shrink:0;margin-top:1px;width:16px;height:16px;}
+
+.promise{background:linear-gradient(155deg,var(--surface-hi),var(--surface));border:1px solid var(--border);
+  border-radius:20px;padding:30px 24px;position:relative;overflow:hidden;}
+.promise::before{content:"";position:absolute;top:-40px;right:-40px;width:140px;height:140px;
+  background:radial-gradient(circle, rgba(245,166,35,0.18), transparent 70%);}
+.promise p{font-size:17px;line-height:1.5;margin:0 0 14px;position:relative;}
+.promise p:first-child{font-weight:500;}
+.promise p.muted{color:var(--text-muted);font-size:14.5px;}
+
+.final{text-align:center;}
+.final h2{font-size:25px;font-weight:600;margin:0 0 22px;letter-spacing:-.01em;}
+.contact-grid{display:flex;flex-direction:column;gap:10px;margin-top:26px;}
+.contact-row{display:flex;align-items:center;justify-content:center;gap:9px;font-size:13.5px;color:var(--text-muted);
+  font-family:'Satoshi',sans-serif;}
+.contact-row svg{color:var(--amber);width:14px;height:14px;}
+
+footer{padding:26px 0 40px;text-align:center;}
+footer p{font-size:11.5px;color:var(--text-muted);font-family:'Satoshi',sans-serif;letter-spacing:.02em;}
+
+@media (min-width:560px){ .grid-2{grid-template-columns:repeat(3,1fr);} }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav__logo"><img src="assets/logo.png" alt="Didi Automates logo" style="width:30px;height:30px;" />Didi<span>Automates</span></div>
+  <a class="nav__cta" href="https://didi-automates-audit.vercel.app/" style="text-decoration:none;">Book Audit</a>
+</div>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="hero__pulse pulse-trace">
+      <span class="pulse-node pulse-node--in"></span>
+      <span class="pulse-line"><span class="pulse-dot"></span></span>
+      <span class="pulse-node pulse-node--core"></span>
+      <span class="pulse-line"><span class="pulse-dot pulse-dot--delay"></span></span>
+      <span class="pulse-node pulse-node--out"></span>
+    </div>
+    <div class="eyebrow">AI Automation Agency</div>
+    <h1 class="display">Automate the busy work.<br/>Grow your business.</h1>
+    <p class="sub">We design AI-powered systems that answer customers, take orders, and follow up — so your business runs smoother without adding more hires.</p>
+    <div class="hero__ctas">
+      <a class="btn-primary" href="https://didi-automates-audit.vercel.app/" target="_blank" rel="noopener">Book a Free Automation Audit
+        <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="btn-secondary" onclick="document.getElementById('what-we-do').scrollIntoView({behavior:'smooth'})">See what we build ↓</button>
+    </div>
+  </div>
+
+  <section id="what-we-do">
+    <div class="section-head reveal">
+      <div class="eyebrow">What we do</div>
+      <h2 class="display">The busywork we take off your plate</h2>
+      <p>Repetitive tasks that eat your day, handled by systems that never get tired.</p>
+    </div>
+    <div class="grid-2" id="wwd-grid"></div>
+  </section>
+
+  <section>
+    <div class="section-head reveal">
+      <div class="eyebrow">Industries we serve</div>
+      <h2 class="display">Built around how your business actually runs</h2>
+      <p>Every industry has its own bottlenecks. Here's where we focus.</p>
+    </div>
+    <div id="ind-list"></div>
+  </section>
+
+  <section>
+    <div class="section-head reveal">
+      <div class="eyebrow">Concept previews</div>
+      <h2 class="display">What this could look like for your business</h2>
+      <p>Example builds, not live projects — a preview of what we'd design around your workflow.</p>
+    </div>
+    <div id="ideas-list"></div>
+    <p class="idea-note">Concept previews — built to show direction, not deployed systems.</p>
+  </section>
+
+  <section>
+    <div class="section-head reveal">
+      <div class="eyebrow">Our process</div>
+      <h2 class="display">From first call to running system</h2>
+      <p>A clear path, so you always know what happens next.</p>
+    </div>
+    <div class="process-list" id="process-list"></div>
+  </section>
+
+  <section>
+    <div class="section-head reveal">
+      <div class="eyebrow">Why businesses choose us</div>
+      <h2 class="display">Outcomes, not jargon</h2>
+    </div>
+    <div class="why-grid" id="why-grid"></div>
+  </section>
+
+  <section>
+    <div class="promise reveal">
+      <p class="display">We don't sell software for the sake of it.</p>
+      <p class="muted">We study how your business operates, find the bottlenecks, and build solutions that solve real operational problems — not features that look good on a slide.</p>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="reveal">
+      <div class="pulse-trace pulse-trace--compact" style="justify-content:center;max-width:120px;margin:0 auto;">
+        <span class="pulse-node pulse-node--in"></span>
+        <span class="pulse-line"><span class="pulse-dot"></span></span>
+        <span class="pulse-node pulse-node--core"></span>
+        <span class="pulse-line"><span class="pulse-dot pulse-dot--delay"></span></span>
+        <span class="pulse-node pulse-node--out"></span>
+      </div>
+      <h2 class="display" style="margin-top:22px;">Ready to make your business work smarter?</h2>
+      <a class="btn-primary" href="https://didi-automates-audit.vercel.app/" target="_blank" rel="noopener" style="max-width:280px;margin:0 auto;">Book Your Free Automation Audit
+        <svg class="icon" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <div class="contact-grid">
+        <div class="contact-row"><svg class="icon" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.67 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.31 1.85.54 2.81.67A2 2 0 0 1 22 16.92z"/></svg>07056885939</div>
+        <div class="contact-row"><svg class="icon" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>davideyon13@gmail.com</div>
+        <div class="contact-row"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>@didiautomates</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer><p>DIDI AUTOMATES — AUTOMATE SMARTER, SCALE FASTER.</p></footer>
+
+<script>
+const ICONS = {
+  message: '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+  chat: '<circle cx="12" cy="12" r="10"/><path d="M8 12h.01M12 12h.01M16 12h.01"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+  box: '<path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  refresh: '<path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6M21 12a9 9 0 0 1-15 6.7L3 16"/>',
+  utensils: '<path d="M3 2v7c0 1.1.9 2 2 2h1a2 2 0 0 0 2-2V2M7 2v20M17 2v20M17 2c-2.5 0-4 2-4 5s1.5 5 4 5"/>',
+  cart: '<circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L23 6H6"/>',
+  bed: '<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20"/><path d="M7 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',
+  building: '<rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+  workflow: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 12 16M16 7.5 12 16"/>',
+  pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  code: '<path d="m9 8-4 4 4 4M15 8l4 4-4 4"/>',
+  rocket: '<path d="M4.5 16.5c-1.5 1.5-2 5-2 5s3.5-.5 5-2c.8-.8.8-2.2 0-3s-2.2-.8-3 0Z"/><path d="M12 15l-3-3a20 20 0 0 1 5-10c3-2 7-2 7-2s0 4-2 7a20 20 0 0 1-10 5z"/><circle cx="15" cy="9" r="1.5"/>',
+  headphones: '<path d="M3 14v-3a9 9 0 0 1 18 0v3"/><path d="M21 14a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2h3zM3 14a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2H3z"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  wifi: '<path d="M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+  pin: '<path d="M12 22s7-6.6 7-12A7 7 0 0 0 5 10c0 5.4 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  shirt: '<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 .55.45 1 1 1h10c.55 0 1-.45 1-1V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/>'
+};
+function svg(name, size=17){ return `<svg class="icon" style="width:${size}px;height:${size}px" viewBox="0 0 24 24">${ICONS[name]}</svg>`; }
+
+const wwd = [
+  ['message','Customer enquiries','Answer common questions instantly, any hour, on any channel.'],
+  ['chat','WhatsApp conversations','Turn your WhatsApp into a line that sells and supports on its own.'],
+  ['calendar','Booking systems',"Let customers book themselves in, with no back-and-forth."],
+  ['box','Inventory processes',"Get alerted before stock runs out, not after you've lost the sale."],
+  ['target','Lead qualification','Know which enquiries are worth your time before you pick up the phone.'],
+  ['refresh','Follow-up','Never let a warm customer go cold from a missed reply.'],
+];
+document.getElementById('wwd-grid').innerHTML = wwd.map(([icon,title,copy],i)=>`
+  <div class="card reveal" style="transition-delay:${i*60}ms">
+    <div class="card__icon">${svg(icon)}</div>
+    <h3>${title}</h3><p>${copy}</p>
+  </div>`).join('');
+
+const industries = [
+  ['utensils','Restaurants & food businesses',['WhatsApp ordering','Reservations','Customer loyalty','Delivery coordination','Repeat-customer campaigns']],
+  ['cart','Retail & supermarkets',['Customer ordering','Inventory alerts','Loyalty programs','Promotions','Delivery workflows']],
+  ['building','Real estate & hospitality',['Lead qualification','Viewing & booking scheduling','Guest check-in & communication','CRM workflows','Automated follow-up']],
+  ['shirt','Fashion & DTC brands',['Restock & drop alerts','Style & sizing enquiries','Waitlist management','Loyalty & repeat customers','Automated follow-up']],
+];
+document.getElementById('ind-list').innerHTML = industries.map(([icon,name,problems],i)=>`
+  <div class="ind-card reveal" style="transition-delay:${i*70}ms">
+    <div class="ind-card__head"><div class="ind-card__icon">${svg(icon,18)}</div><h3>${name}</h3></div>
+    <div class="ind-list">${problems.map(p=>`<span class="ind-pill">${svg('check',11)}${p}</span>`).join('')}</div>
+  </div>`).join('');
+
+const ideas = [
+  ['🍽️','Restaurant Order Assistant','Takes orders and answers questions over WhatsApp, day or night.', `
+    <div class="mock-chat">
+      <div class="bubble bubble--user">Hi, are you open?</div>
+      <div class="bubble bubble--bot">Yes! Open till 10pm today. Want to see today's menu?</div>
+      <div class="bubble bubble--user">Yes please</div>
+      <div class="mock-card">
+        <div class="mock-card__row"><span>Jollof Rice + Chicken</span><span class="mock-card__price">₦3,500</span></div>
+        <div class="mock-card__row"><span>Suya Wrap</span><span class="mock-card__price">₦2,000</span></div>
+        <button class="mock-btn">Confirm order</button>
+      </div>
+    </div>`],
+  ['🛒','Smart Supermarket Ordering','Watches stock levels and flags what needs reordering, before shelves go empty.', `
+    <div class="mock-inv">
+      <div class="mock-inv__title">Inventory alerts</div>
+      ${[['Tomatoes',12,'Low stock'],['Rice (50kg bags)',68,'Healthy'],['Cooking oil',24,'Reorder soon']].map(([n,p,t])=>`
+        <div class="mock-inv__row">
+          <div class="mock-inv__top"><span>${n}</span><span class="mock-tag ${p<20?'mock-tag--warn':''}">${t}</span></div>
+          <div class="mock-bar"><div class="mock-bar__fill" style="width:${p}%"></div></div>
+        </div>`).join('')}
+    </div>`],
+  ['🏠','Property & Guest Assistant','Qualifies buyer and renter leads, schedules viewings, and handles guest check-ins — all without picking up the phone.', `
+    <div class="mock-inv">
+      <div class="mock-inv__title">New enquiry</div>
+      <div class="mock-card">
+        <div class="mock-card__row"><span>3-bed, Lekki Phase 1</span></div>
+        <div class="mock-card__row"><span>Budget</span><span class="mock-card__price">₦85M</span></div>
+        <div class="mock-card__row"><span>Timeline</span><span class="mock-card__price">30 days</span></div>
+        <span class="mock-tag mock-tag--good">Qualified lead</span>
+        <button class="mock-btn">Schedule viewing</button>
+      </div>
+    </div>`],
+  ['👕','Fashion Restock & Drop Assistant','Answers sizing and restock questions instantly, and keeps a waitlist warm for the next drop.', `
+    <div class="mock-chat">
+      <div class="bubble bubble--user">Is the black hoodie back in size L?</div>
+      <div class="bubble bubble--bot">Yes! Restocked this morning. Want me to hold one for 24hrs?</div>
+      <div class="mock-card">
+        <div class="mock-card__row"><span>Oversized Hoodie — Black, L</span><span class="mock-card__price">₦18,000</span></div>
+        <span class="mock-tag mock-tag--good">2 left in stock</span>
+        <button class="mock-btn">Reserve for 24hrs</button>
+      </div>
+    </div>`],
+];
+document.getElementById('ideas-list').innerHTML = ideas.map(([emoji,title,copy,mock],i)=>`
+  <div class="idea-card reveal" style="transition-delay:${i*80}ms">
+    <div class="idea-card__head"><span class="idea-card__emoji">${emoji}</span><h3>${title}</h3></div>
+    <p class="idea-card__copy">${copy}</p>
+    <div class="phone-frame"><div class="phone-notch"></div><div class="phone-screen">${mock}</div></div>
+  </div>`).join('');
+
+const process = [['search','Free Automation Audit'],['workflow','Workflow Analysis'],['pencil','Custom Solution Design'],
+  ['code','Development & Integration'],['rocket','Testing & Launch'],['headphones','Ongoing Support']];
+document.getElementById('process-list').innerHTML = process.map(([icon,title],i)=>`
+  <div class="process-step reveal" style="transition-delay:${i*50}ms">
+    <div class="process-step__marker">
+      <div class="process-step__icon">${svg(icon,15)}</div>
+      ${i<process.length-1?'<div class="process-step__stem"></div>':''}
+    </div>
+    <div class="process-step__title">${title}</div>
+  </div>`).join('');
+
+const whyUs = ['Save hours every week','Respond to customers instantly','Reduce repetitive work','Never miss a lead','Improve customer experience','Increase operational efficiency'];
+document.getElementById('why-grid').innerHTML = whyUs.map((w,i)=>`
+  <div class="why-item reveal" style="transition-delay:${i*50}ms">${svg('check',16)}${w}</div>`).join('');
+
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:0.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
