@@ -12,3 +12,4 @@ Each folder maps to its own Vercel project via the "Root Directory" setting:
 - Vercel project for didi-automates-audit.vercel.app → Root Directory: `audit`
 
 Once connected, every `git push` to `main` auto-deploys both — no manual file drops.
+didi is soo cool
